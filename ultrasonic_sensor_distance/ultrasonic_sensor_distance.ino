@@ -1,21 +1,25 @@
-float checkdistance_8_9() {
-  digitalWrite(8, LOW);
-  delayMicroseconds(2);
-  digitalWrite(8, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(8, LOW);
-  float distance = pulseIn(9, HIGH) / 58.00;
-  delay(10);
-  return distance;
-}
+const byte triggerPin = 8;
+const byte echoPin = 9;
+const unsigned long echoTimeoutUs = 30000;
 
-void setup(){
-  pinMode(8, OUTPUT);
-  pinMode(9, INPUT);
+void setup() {
+  pinMode(triggerPin, OUTPUT);
+  digitalWrite(triggerPin, LOW);
+  pinMode(echoPin, INPUT);
   Serial.begin(9600);
 }
 
-void loop(){
-  Serial.println(checkdistance_8_9());
+void loop() {
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);
 
+  const unsigned long echoUs = pulseInLong(echoPin, HIGH, echoTimeoutUs);
+  if (echoUs == 0) {
+    Serial.println("No echo");
+  } else {
+    Serial.println(echoUs / 58.0);
+  }
+
+  delay(65);
 }
